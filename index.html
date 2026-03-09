@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Enviar mensagem para Discord</title>
+
+<style>
+body{
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:#1c1c1c;
+padding:30px;
+border-radius:10px;
+width:400px;
+text-align:center;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+border:none;
+border-radius:5px;
+margin-bottom:10px;
+}
+
+textarea{
+height:100px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#5865F2;
+border:none;
+border-radius:6px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#4752C4;
+}
+
+#status{
+margin-top:10px;
+color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Enviar mensagem</h2>
+
+<input id="nome" placeholder="Seu nome">
+
+<textarea id="mensagem" placeholder="Digite sua mensagem"></textarea>
+
+<input type="file" id="imagem" accept="image/*">
+
+<button onclick="enviar()">Enviar</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+const webhook = "https://discord.com/api/webhooks/1480386238040113327/8LfTt2VK6fvJ-3xbGBDl-lq-WQTgty9wB1Fc2bFbn5scvcco8NLuFUg9YbS8JGswPiKd";
+
+function enviar(){
+
+let nome = document.getElementById("nome").value || "Anônimo"
+let mensagem = document.getElementById("mensagem").value
+let imagem = document.getElementById("imagem").files[0]
+
+let formData = new FormData()
+
+let payload = {
+content: mensagem
+}
+
+formData.append("payload_json", JSON.stringify(payload))
+
+if(imagem){
+formData.append("file", imagem)
+}
+
+fetch(webhook,{
+method:"POST",
+body:formData
+})
+
+document.getElementById("status").innerText="Mensagem enviada!"
+
+document.getElementById("mensagem").value=""
+document.getElementById("imagem").value=""
+
+}
+
+</script>
+
+</body>
+</html>
